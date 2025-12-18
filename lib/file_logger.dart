@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' as io;
+import 'package:flutter/foundation.dart';
 import 'package:flutter_isolate_logger/base_logger.dart';
 import 'package:flutter_isolate_logger/logger_worker.dart';
 
@@ -116,7 +117,9 @@ class FileLoggerWorker implements LoggerWorker {
         _buffer.clear();
       } catch (e) {
         // Ignore errors during dispose
-        print('Error flushing logs on dispose: $e');
+        if (kDebugMode) {
+          print('Error flushing logs on dispose: $e');
+        }
       }
     }
     await _sink?.close();
